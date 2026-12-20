@@ -35,6 +35,38 @@
         <img src="img/tumblr_56f2e757e03f585e31c60b6d37696998_d90f5ff5_640.jpg" alt="">
         </div>
 
+        <label class="vol-label" for="volume">Грррромкота</label>
+        <span><output id="volume-value">50%</output></span>
+        <input class="vol-label-input" type="range" id="volume" min="0" max="1" value="0.5" step="0.01">
+        <label class="vol-label" for="volume">Высокость</label>
+        <span><output id="volume-value">1.00x</output></span>
+        <input class="vol-label-input" type="range" id="pitch" min="0.5" max="2" value="1" step="0.05">
+
+        <script>
+            const audio = document.getElementById("clicksound");
+
+            const volSlider = document.getElementById("volume");
+            const volOutput = document.getElementById("volume-value");
+
+            const pitchSlider = document.getElementById("pitch");
+            const pitchOutput = document.getElementById("pitch-value");
+
+            audio.preservesPitch = false;
+            audio.volume = volSlider.value;
+            audio.playbackRate = pitchSlider.value;
+
+            volSlider.addEventListener('input', () => {
+                audio.volume = volSlider.value;
+                volOutput.textContent = Math.round(volSlider.value * 100) + '%';
+            });
+            pitchSlider.addEventListener('input', () => {
+                const rate = parseFloat(pitchSlider.value);
+                audio.preservesPitch = false;
+                audio.playbackRate = rate;
+                pitchOutput.textContent = rate.toFixed(2) + 'x';
+            });
+        </script>
+
         <div class="container Mya">
             <h3>Йоу йоу ЙОУ йоооОООУ</h3>
 
